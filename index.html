@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#102a4c">
+<title>C22 License Web</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>C22 LICENSE</h1><span id="version"></span></header>
+
+<main>
+<p id="fatal" class="error" hidden></p>
+
+<section id="setup" hidden>
+  <h2>Thiết lập lần đầu</h2>
+  <label>File private_key.pem <input type="file" id="keyFile"></label>
+  <label>Mật khẩu mới (ít nhất 10 ký tự) <input type="password" id="newPassword" autocomplete="new-password"></label>
+  <label>Nhập lại mật khẩu <input type="password" id="newPassword2" autocomplete="new-password"></label>
+  <button id="createVault" class="primary">LƯU KHOÁ VÀO MÁY NÀY</button>
+  <p class="hint">Khoá được mã hoá bằng mật khẩu và chỉ nằm trên máy này. Quên mật khẩu thì phải nạp lại file khoá. Lưu xong hãy xoá file private_key.pem khỏi điện thoại.</p>
+</section>
+
+<section id="locked" hidden>
+  <h2>Mở khoá</h2>
+  <label>Mật khẩu <input type="password" id="password" autocomplete="current-password"></label>
+  <button id="unlock" class="primary">MỞ KHOÁ</button>
+  <button id="forget" class="link">Xoá khoá khỏi máy này</button>
+</section>
+
+<section id="app" hidden>
+  <label>Khách hàng <input id="customer"></label>
+  <label>Mã đăng ký <input id="registration" placeholder="MACHINE-ID|C22-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+  <label>Thời hạn sử dụng <select id="duration"></select></label>
+  <label>Thời gian cho phép kích hoạt <select id="window"></select></label>
+  <fieldset>
+    <legend>Quyền sử dụng</legend>
+    <label class="check"><input type="checkbox" checked disabled> ECG Reader (bắt buộc)</label>
+    <label class="check"><input type="checkbox" data-feature="Export" checked> Export</label>
+    <label class="check"><input type="checkbox" data-feature="DICOM/PACS"> DICOM/PACS</label>
+    <label class="check"><input type="checkbox" data-feature="Auto Print" checked> Auto Print</label>
+  </fieldset>
+  <label>Quyền cập nhật
+    <select id="update">
+      <option value="">Không cấp quyền cập nhật</option>
+      <option value="latest">Cấp quyền cập nhật (theo cài đặt trong Admin)</option>
+    </select>
+  </label>
+  <button id="generate" class="primary">TẠO LICENSE</button>
+
+  <div id="result" hidden>
+    <p id="resultText"></p>
+    <button id="download">TẢI FILE .LIC</button>
+    <button id="copy">SAO CHÉP MÃ LICENSE</button>
+  </div>
+
+  <h2>Đã cấp trên máy này</h2>
+  <p id="syncStatus" class="hint"></p>
+  <button id="syncNow">ĐỒNG BỘ VỀ ADMIN</button>
+  <ul id="history"></ul>
+
+  <details>
+    <summary>Cài đặt đồng bộ</summary>
+    <label>Kho GitHub riêng <input id="repository" placeholder="chủ-sở-hữu/ecg-admin-sync" autocapitalize="off" spellcheck="false"></label>
+    <label>Nhánh <input id="branch" value="main" autocapitalize="off"></label>
+    <label>GitHub token <input type="password" id="token" placeholder="Để trống nếu không đổi" autocomplete="off"></label>
+    <button id="saveSync">LƯU CÀI ĐẶT</button>
+  </details>
+
+  <button id="lock" class="link">Khoá lại</button>
+</section>
+
+<p id="message" role="status"></p>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "C22 License Web",
+  "short_name": "C22 License",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef3f8",
+  "theme_color": "#102a4c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
